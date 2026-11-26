@@ -1,0 +1,270 @@
+/* Pet Bunting — Collection Gallery & Lightbox */
+
+.pb-gallery {
+	background: var(--pb-cream);
+	color: var(--pb-ink);
+	padding: 56px 24px 96px;
+	font-family: var(--pb-sans);
+}
+
+.pb-gallery__inner {
+	max-width: 1180px;
+	margin: 0 auto;
+}
+
+.pb-gallery__back {
+	font-size: 13px;
+	letter-spacing: 0.06em;
+	color: var(--pb-ink-soft);
+	text-decoration: none;
+}
+
+.pb-gallery__back:hover {
+	color: var(--pb-burgundy);
+}
+
+.pb-gallery__intro {
+	text-align: center;
+	max-width: 720px;
+	margin: 48px auto 54px;
+}
+
+.page .pb-gallery__intro h1 {
+	font-family: var(--pb-serif);
+	font-size: clamp(34px, 4.5vw, 54px);
+	font-weight: 400;
+	line-height: 1.18;
+	color: var(--pb-ink);
+	margin: 0 0 18px;
+}
+
+.pb-gallery__intro p {
+	font-size: 17px;
+	line-height: 1.7;
+	color: var(--pb-ink-soft);
+}
+
+.pb-gallery__grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 28px;
+}
+
+.pb-gallery__item {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	text-align: left;
+}
+
+.pb-gallery__media-btn {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 0;
+	border: none;
+	background: transparent;
+	cursor: pointer;
+	text-align: left;
+	font: inherit;
+	color: inherit;
+}
+
+.pb-gallery__media {
+	aspect-ratio: 1 / 1;
+	background: #ffffff;
+	border: 1px solid var(--pb-beige);
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: var(--pb-shadow-soft);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pb-gallery__media-btn:hover .pb-gallery__media {
+	transform: translateY(-4px);
+	box-shadow: var(--pb-shadow);
+}
+
+.pb-gallery__personalise {
+	font-family: var(--pb-sans);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--pb-burgundy);
+	text-decoration: none;
+	border-bottom: 1px solid var(--pb-gold);
+	padding-bottom: 2px;
+	align-self: flex-start;
+	transition: color 0.2s ease;
+}
+
+.pb-gallery__personalise:hover {
+	color: var(--pb-burgundy-dark);
+}
+
+.pb-gallery__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	display: block;
+}
+
+.pb-gallery__caption {
+	font-family: var(--pb-serif);
+	font-size: 16px;
+	text-align: center;
+	color: var(--pb-ink);
+}
+
+.pb-gallery__status {
+	text-align: center;
+	padding: 60px 0;
+	color: var(--pb-ink-muted);
+	font-size: 16px;
+}
+
+.pb-gallery__empty-hint {
+	margin-top: 8px;
+	font-size: 14px;
+}
+
+.pb-gallery__empty-hint a {
+	color: var(--pb-burgundy);
+}
+
+.pb-gallery__actions {
+	max-width: 640px;
+	margin: 64px auto 0;
+	text-align: center;
+}
+
+.pb-gallery__actions p {
+	color: var(--pb-ink-soft);
+	font-size: 16px;
+	line-height: 1.7;
+	margin-bottom: 24px;
+}
+
+.pb-gallery__actions-btns {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 14px;
+}
+
+/* ---------- Lightbox ---------- */
+
+.pb-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	background: rgba(42, 31, 26, 0.92);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	box-sizing: border-box;
+	animation: pb-lightbox-fade 0.2s ease;
+}
+
+@keyframes pb-lightbox-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.pb-lightbox__figure {
+	margin: 0;
+	max-width: 90vw;
+	max-height: 90vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+}
+
+.pb-lightbox__figure img {
+	max-width: 90vw;
+	max-height: 78vh;
+	object-fit: contain;
+	border-radius: 8px;
+	box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.5);
+	background: #ffffff;
+}
+
+.pb-lightbox__figure figcaption {
+	font-family: var(--pb-serif);
+	font-size: 18px;
+	color: var(--pb-cream);
+}
+
+.pb-lightbox__close,
+.pb-lightbox__nav {
+	position: absolute;
+	background: rgba(250, 245, 238, 0.12);
+	color: var(--pb-cream);
+	border: 1px solid rgba(250, 245, 238, 0.25);
+	border-radius: 50%;
+	width: 48px;
+	height: 48px;
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 0.2s ease;
+}
+
+.pb-lightbox__close:hover,
+.pb-lightbox__nav:hover {
+	background: rgba(250, 245, 238, 0.25);
+}
+
+.pb-lightbox__close {
+	top: 24px;
+	right: 24px;
+}
+
+.pb-lightbox__nav--prev {
+	left: 24px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.pb-lightbox__nav--next {
+	right: 24px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+@media (max-width: 920px) {
+	.pb-gallery {
+		padding: 40px 20px 72px;
+	}
+	.pb-gallery__grid {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 20px;
+	}
+}
+
+@media (max-width: 560px) {
+	.pb-gallery__grid {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+	.pb-lightbox__nav--prev {
+		left: 8px;
+	}
+	.pb-lightbox__nav--next {
+		right: 8px;
+	}
+	.pb-lightbox__close {
+		top: 12px;
+		right: 12px;
+	}
+}

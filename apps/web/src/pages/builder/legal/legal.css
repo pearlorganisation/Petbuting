@@ -1,0 +1,136 @@
+/* Pet Bunting — Legal / policy draft pages */
+
+.pb-legal-page {
+	background: var(--pb-cream);
+}
+
+.pb-legal {
+	max-width: 860px;
+	margin: 0 auto;
+	padding: 72px 24px 96px;
+}
+
+.pb-legal__draft-banner {
+	background: var(--pb-burgundy);
+	color: var(--pb-cream);
+	font-family: var(--pb-sans);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	text-align: center;
+	padding: 12px 18px;
+	border-radius: 3px;
+	margin-bottom: 32px;
+	border: 1px solid var(--pb-gold);
+}
+
+.pb-legal__updated {
+	font-family: var(--pb-sans);
+	font-size: 13px;
+	color: var(--pb-ink-muted);
+	margin-bottom: 8px;
+}
+
+.pb-legal h1 {
+	font-family: var(--pb-serif);
+	font-size: clamp(30px, 4.4vw, 44px);
+	font-weight: 400;
+	line-height: 1.15;
+	color: var(--pb-ink);
+	margin-bottom: 12px;
+}
+
+.pb-legal__intro {
+	font-family: var(--pb-sans);
+	font-size: 16px;
+	line-height: 1.75;
+	color: var(--pb-ink-soft);
+	margin-bottom: 36px;
+	padding-bottom: 28px;
+	border-bottom: 1px solid var(--pb-beige-dark);
+}
+
+.pb-legal h2 {
+	font-family: var(--pb-serif);
+	font-size: 22px;
+	font-weight: 400;
+	line-height: 1.3;
+	color: var(--pb-burgundy);
+	margin-top: 36px;
+	margin-bottom: 12px;
+}
+
+.pb-legal p {
+	font-family: var(--pb-sans);
+	font-size: 15px;
+	line-height: 1.75;
+	color: var(--pb-ink-soft);
+	margin-bottom: 14px;
+}
+
+.pb-legal ul {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 18px;
+}
+
+.pb-legal ul li {
+	font-family: var(--pb-sans);
+	font-size: 15px;
+	line-height: 1.7;
+	color: var(--pb-ink-soft);
+	padding-left: 22px;
+	position: relative;
+	margin-bottom: 8px;
+}
+
+.pb-legal ul li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 10px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--pb-gold);
+}
+
+.pb-legal__flag {
+	display: inline;
+	background: rgba(201, 169, 106, 0.16);
+	color: var(--pb-burgundy);
+	font-weight: 600;
+	padding: 1px 4px;
+	border-radius: 2px;
+}
+
+.pb-legal__contact {
+	background: var(--pb-ivory);
+	border: 1px solid var(--pb-beige-dark);
+	border-left: 3px solid var(--pb-gold);
+	border-radius: 4px;
+	padding: 24px 26px;
+	margin-top: 32px;
+}
+
+.pb-legal__contact h2 {
+	margin-top: 0;
+}
+
+.pb-legal__contact a {
+	color: var(--pb-burgundy);
+	text-decoration: none;
+}
+
+@media screen and (max-width: 720px) {
+	.pb-legal {
+		padding: 48px 18px 64px;
+	}
+	.pb-legal h1 {
+		font-size: 28px;
+	}
+	.pb-legal h2 {
+		font-size: 20px;
+	}
+}

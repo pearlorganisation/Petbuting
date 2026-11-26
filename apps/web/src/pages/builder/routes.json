@@ -1,0 +1,82 @@
+[
+	{
+		"path": "/",
+		"componentName": "HomePage_system_home",
+		"importPath": "@/pages/builder/home/HomePage",
+		"exportName": "HomePage",
+		"locale": "system",
+		"pageId": "home",
+		"isHome": true,
+		"pageType": "default"
+	},
+	{
+		"path": "/shop",
+		"componentName": "ShopPage_system_shop",
+		"importPath": "@/pages/builder/shop/ShopPage",
+		"exportName": "ShopPage",
+		"locale": "system",
+		"pageId": "shop",
+		"isHome": false,
+		"pageType": "default"
+	},
+	{
+		"path": "/contact",
+		"componentName": "ContactPage_system_contact",
+		"importPath": "@/pages/builder/contact/ContactPage",
+		"exportName": "ContactPage",
+		"locale": "system",
+		"pageId": "contact",
+		"isHome": false,
+		"pageType": "default"
+	},
+	{
+		"path": "/testimonials",
+		"componentName": "TestimonialsPage_system_testimonials",
+		"importPath": "@/pages/builder/testimonials/TestimonialsPage",
+		"exportName": "TestimonialsPage",
+		"locale": "system",
+		"pageId": "testimonials",
+		"isHome": false,
+		"pageType": "default"
+	},
+	{
+		"path": "/reviews",
+		"componentName": "ReviewsPage_system",
+		"importPath": "@/pages/builder/reviews/ReviewsPage",
+		"exportName": "ReviewsPage",
+		"locale": "system",
+		"pageId": "reviews",
+		"isHome": false,
+		"pageType": "default"
+	},
+	{
+		"path": "/search",
+		"componentName": "SearchPage_system",
+		"importPath": "@/pages/builder/search/SearchPage",
+		"exportName": "SearchPage",
+		"locale": "system",
+		"pageId": "search-results",
+		"isHome": false,
+		"pageType": "search-results"
+	},
+	{
+		"path": "/:slug",
+		"componentName": "DynamicProductPage_system",
+		"importPath": "@/pages/builder/dynamic-product/DynamicProductPage",
+		"exportName": "DynamicProductPage",
+		"locale": "system",
+		"pageId": "znA1ww",
+		"isHome": false,
+		"pageType": "ecommerce-dynamic-product"
+	},
+	{
+		"path": "/product/:slug",
+		"componentName": "DynamicProductPage_system",
+		"importPath": "@/pages/builder/dynamic-product/DynamicProductPage",
+		"exportName": "DynamicProductPage",
+		"locale": "system",
+		"pageId": "znA1ww",
+		"isHome": false,
+		"pageType": "ecommerce-dynamic-product"
+	}
+]

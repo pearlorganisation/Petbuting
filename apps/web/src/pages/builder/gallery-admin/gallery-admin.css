@@ -1,0 +1,288 @@
+/* Pet Bunting — Login & Gallery Manager */
+
+/* ---------- Login ---------- */
+
+.pb-login {
+	background: linear-gradient(160deg, var(--pb-champagne-light), var(--pb-cream));
+	min-height: 72vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 64px 24px;
+	font-family: var(--pb-sans);
+}
+
+.pb-login__card {
+	background: var(--pb-ivory);
+	border-radius: 6px;
+	padding: 48px 40px;
+	max-width: 440px;
+	width: 100%;
+	box-shadow: var(--pb-shadow);
+	text-align: center;
+}
+
+.page .pb-login__card h1 {
+	font-family: var(--pb-serif);
+	font-size: 32px;
+	font-weight: 400;
+	color: var(--pb-ink);
+	margin: 8px 0 6px;
+}
+
+.pb-login__lead {
+	font-size: 15px;
+	color: var(--pb-ink-soft);
+	line-height: 1.6;
+	margin-bottom: 28px;
+}
+
+.pb-login__form {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	text-align: left;
+}
+
+.pb-login__field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.pb-login__field span {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--pb-ink);
+}
+
+.pb-login__field input {
+	padding: 13px 16px;
+	border: 1px solid var(--pb-beige-dark);
+	border-radius: 3px;
+	background: var(--pb-cream);
+	color: var(--pb-ink);
+	font-family: var(--pb-sans);
+	font-size: 15px;
+	box-sizing: border-box;
+}
+
+.pb-login__field input:focus {
+	outline: none;
+	border-color: var(--pb-burgundy);
+	box-shadow: 0 0 0 3px rgba(107, 39, 55, 0.12);
+}
+
+.pb-login__error {
+	font-size: 14px;
+	color: var(--pb-burgundy);
+	background: rgba(107, 39, 55, 0.06);
+	padding: 10px 14px;
+	border-radius: 3px;
+	margin: 0;
+}
+
+.pb-login__back {
+	display: inline-block;
+	margin-top: 24px;
+	font-size: 13px;
+	color: var(--pb-ink-muted);
+	text-decoration: none;
+}
+
+.pb-login__back:hover {
+	color: var(--pb-burgundy);
+}
+
+/* ---------- Gallery Manager ---------- */
+
+.pb-gadmin {
+	background: var(--pb-cream);
+	padding: 56px 24px 96px;
+	font-family: var(--pb-sans);
+}
+
+.pb-gadmin__inner {
+	max-width: 1080px;
+	margin: 0 auto;
+}
+
+.pb-gadmin__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-bottom: 32px;
+}
+
+.page .pb-gadmin__head h1 {
+	font-family: var(--pb-serif);
+	font-size: clamp(28px, 3.5vw, 38px);
+	font-weight: 400;
+	color: var(--pb-ink);
+	margin: 6px 0 0;
+}
+
+.pb-gadmin__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 32px;
+}
+
+.pb-gadmin__tab {
+	padding: 10px 20px;
+	border-radius: 999px;
+	border: 1px solid var(--pb-beige-dark);
+	background: var(--pb-ivory);
+	color: var(--pb-ink-soft);
+	font-family: var(--pb-sans);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.pb-gadmin__tab--active {
+	background: var(--pb-burgundy);
+	color: var(--pb-cream);
+	border-color: var(--pb-burgundy);
+}
+
+.pb-gadmin__upload {
+	background: var(--pb-ivory);
+	border-radius: 6px;
+	padding: 32px;
+	box-shadow: var(--pb-shadow-soft);
+	margin-bottom: 40px;
+}
+
+.pb-gadmin__upload h2 {
+	font-family: var(--pb-serif);
+	font-size: 22px;
+	color: var(--pb-ink);
+	margin: 0 0 20px;
+	font-weight: 400;
+}
+
+.pb-gadmin__upload-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 18px;
+	margin-bottom: 20px;
+}
+
+.pb-gadmin__field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.pb-gadmin__field--full {
+	grid-column: 1 / -1;
+}
+
+.pb-gadmin__field span {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--pb-ink);
+}
+
+.pb-gadmin__field input {
+	padding: 12px 14px;
+	border: 1px solid var(--pb-beige-dark);
+	border-radius: 3px;
+	background: var(--pb-cream);
+	color: var(--pb-ink);
+	font-family: var(--pb-sans);
+	font-size: 14px;
+	box-sizing: border-box;
+}
+
+.pb-gadmin__field input:focus {
+	outline: none;
+	border-color: var(--pb-burgundy);
+}
+
+.pb-gadmin__msg {
+	margin-top: 14px;
+	font-size: 14px;
+	color: var(--pb-burgundy);
+}
+
+.pb-gadmin__list h2 {
+	font-family: var(--pb-serif);
+	font-size: 22px;
+	color: var(--pb-ink);
+	margin: 0 0 20px;
+	font-weight: 400;
+}
+
+.pb-gadmin__thumbs {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 20px;
+}
+
+.pb-gadmin__thumb {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.pb-gadmin__thumb-media {
+	aspect-ratio: 1 / 1;
+	background: #ffffff;
+	border: 1px solid var(--pb-beige);
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.pb-gadmin__thumb-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.pb-gadmin__thumb-title {
+	font-size: 13px;
+	color: var(--pb-ink-soft);
+	text-align: center;
+}
+
+.pb-gadmin__delete {
+	padding: 7px 12px;
+	border: 1px solid var(--pb-burgundy);
+	background: transparent;
+	color: var(--pb-burgundy);
+	border-radius: 3px;
+	font-family: var(--pb-sans);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.pb-gadmin__delete:hover {
+	background: var(--pb-burgundy);
+	color: var(--pb-cream);
+}
+
+@media (max-width: 920px) {
+	.pb-gadmin__upload-grid {
+		grid-template-columns: 1fr;
+	}
+	.pb-gadmin__thumbs {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+@media (max-width: 560px) {
+	.pb-gadmin__thumbs {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.pb-login__card {
+		padding: 36px 24px;
+	}
+}
