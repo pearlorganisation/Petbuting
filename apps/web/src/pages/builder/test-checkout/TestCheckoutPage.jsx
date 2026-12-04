@@ -21,7 +21,7 @@ function formatAUD(cents) {
 }
 
 export default function TestCheckoutPage() {
-	const { items } = useEcommerceCart();
+	const { items, clearCart } = useEcommerceCart();
 	const [searchParams] = useSearchParams();
 	const successRef = searchParams.get('status') === 'success' ? searchParams.get('ref') : '';
 	const cancelled = searchParams.get('status') === 'cancelled';
@@ -33,6 +33,8 @@ export default function TestCheckoutPage() {
 	const [errors, setErrors] = useState({});
 	const [submitting, setSubmitting] = useState(false);
 	const [submitError, setSubmitError] = useState('');
+	const [verify, setVerify] = useState({ loading: !!successRef, verified: false, error: '' });
+	
 
 	useEffect(() => {
 		let cancelled = false;
@@ -47,6 +49,35 @@ export default function TestCheckoutPage() {
 		})();
 		return () => { cancelled = true; };
 	}, []);
+
+	useEffect(() => {
+	if (!successRef) return undefined;
+	let stop = false;
+	let attempts = 0;
+	const run = async () => {
+		attempts += 1;
+		try {
+			const resp = await apiServerClient.fetch(`/stripe/test/verify?ref=${encodeURIComponent(successRef)}`);
+			const data = await resp.json().catch(() => ({}));
+			if (stop) return;
+			if (data.verified) {
+				setVerify({ loading: false, verified: true, error: '' });
+				clearCart();
+				return;
+			}
+			if (attempts < 5) {
+				setTimeout(run, 2000);
+			} else {
+				setVerify({ loading: false, verified: false, error: data.error || 'Payment could not be verified.' });
+			}
+		} catch (e) {
+			if (!stop) setVerify({ loading: false, verified: false, error: 'Network error while verifying payment.' });
+		}
+	};
+	run();
+	return () => { stop = true; };
+	// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [successRef]);
 
 	const subtotal = useMemo(
 		() => items.reduce((sum, item) => sum + Math.round(Number(item.price_amount) || 0) * (item.quantity || 1), 0),
@@ -128,21 +159,29 @@ export default function TestCheckoutPage() {
 							</div>
 
 							{successRef ? (
-								<div className="pb-mug__confirmation">
-									<div className="pb-mug__confirmation-icon" aria-hidden="true">&#10003;</div>
-									<h2 className="pb-h3">Test payment received</h2>
-									<p className="pb-body">
-										Stripe reported a successful test payment. The test order snapshot has been recorded
-										with reference <strong>{successRef}</strong>. No live confirmation email was sent.
-									</p>
-									<p className="pb-mug__note">
-										Review the recorded order in the PocketBase <code>test_orders</code> collection (Data tab).
-										Payment status should read <strong>paid</strong> once the test webhook is configured and delivered.
-									</p>
-									<div className="pb-btn-group pb-mug__confirmation-actions">
-										<Link to="/" className="pb-btn pb-btn--outline">Back to site</Link>
+								verify.loading ? (
+									<p className="pb-body">Verifying your test payment with Stripe…</p>
+								) : verify.verified ? (
+									<div className="pb-mug__confirmation">
+										<div className="pb-mug__confirmation-icon" aria-hidden="true">&#10003;</div>
+										<h2 className="pb-h3">Test payment verified</h2>
+										<p className="pb-body">
+											Stripe confirmed the payment for reference <strong>{successRef}</strong>. The order
+											is marked <strong>paid</strong>. No live confirmation email was sent.
+										</p>
+										<div className="pb-btn-group pb-mug__confirmation-actions">
+											<Link to="/" className="pb-btn pb-btn--outline">Back to site</Link>
+										</div>
 									</div>
-								</div>
+								) : (
+									<div className="pb-mug__confirmation">
+										<h2 className="pb-h3">Payment not verified</h2>
+										<p className="pb-body">{verify.error || 'Stripe has not confirmed this payment.'}</p>
+										<div className="pb-btn-group pb-mug__confirmation-actions">
+											<Link to="/test-checkout" className="pb-btn pb-btn--primary">Try again</Link>
+										</div>
+									</div>
+								)
 							) : cancelled ? (
 								<div className="pb-mug__confirmation">
 									<h2 className="pb-h3">Test checkout cancelled</h2>

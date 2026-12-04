@@ -124,6 +124,15 @@ export default async (req, res) => {
 		return res.json({ received: true, linked: false, reason: 'order_not_found' });
 	}
 
+	if (
+		targetStatus === 'paid' &&
+		(session.amount_total !== record.amount_total ||
+			String(session.currency || '').toLowerCase() !== String(record.currency || '').toLowerCase())
+	) {
+		logger.warn(`test webhook ${event.type}: amount/currency mismatch for order_ref ${orderRef}`);
+		return res.json({ received: true, linked: false, reason: 'amount_mismatch' });
+	}
+
 	// Retrieve the per-item records by order_ref.
 	let itemRecords = [];
 	try {

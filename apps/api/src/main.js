@@ -58,16 +58,36 @@ app.use(express.urlencoded({
 
 app.use('/', routes());
 
-app.use(errorMiddleware);
+
 
 app.use((req, res) => {
 	res.status(404).json({ error: 'Route not found' });
 });
 
+app.use(errorMiddleware);
+
 const port = process.env.PORT || 3001;
 
-app.listen(port, () => {
-	logger.info(`🚀 API Server running on http://localhost:${port}`);
+// app.listen(port, () => {
+// 	logger.info(`🚀 API Server running on http://localhost:${port}`);
+// });
+
+const server = app.listen(port, () => {
+    logger.info(
+        `🚀 API Server running on http://localhost:${port}`
+    );
+});
+
+server.on('error', (error) => {
+    logger.error('API Server error:', error);
+});
+
+server.on('close', () => {
+    logger.info('API Server closed');
+});
+
+process.on('exit', (code) => {
+    console.log('Node.js process exiting with code:', code);
 });
 
 export default app;
