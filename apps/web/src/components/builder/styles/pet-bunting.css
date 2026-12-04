@@ -3173,3 +3173,16 @@
 	font-size: 18px;
 	color: #6b2737;
 }
+
+
+/* Shop card: wishlist heart + Add to Cart / Personalise action row */
+.pb-shop-card__media { position: relative; }
+.pb-shop-card__actions {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	margin-top: auto;
+	width: 100%;
+}
+.pb-shop-card__actions .pb-shop-card__btn { margin-top: 0; }
